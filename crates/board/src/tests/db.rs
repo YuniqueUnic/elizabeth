@@ -3,6 +3,24 @@ use crate::{
     db::{DbPoolSettings, backup_sqlite_before_migrations, init_db},
 };
 
+#[test]
+fn memory_and_postgres_servers_prepare_only_local_upload_storage() -> anyhow::Result<()> {
+    let root = tempfile::tempdir()?;
+    let absent = root.path().join("no-database-here");
+    let named_memory = format!("sqlite://{}/room.db?mode=memory", absent.display());
+    for (name, url) in [
+        ("anonymous", "sqlite::memory:"),
+        ("named", named_memory.as_str()),
+        ("postgres", "postgres://localhost/elizabeth"),
+    ] {
+        let storage = root.path().join(name);
+        crate::init::check_writable_directories(url, &storage)?;
+        assert!(std::fs::read_dir(storage)?.next().is_none());
+        assert!(!absent.exists());
+    }
+    Ok(())
+}
+
 #[tokio::test]
 async fn sqlite_pool_initializes() {
     let pool = DbPoolSettings::new("sqlite::memory:")

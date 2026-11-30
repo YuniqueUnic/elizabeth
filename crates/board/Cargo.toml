@@ -74,6 +74,9 @@ futures = { workspace = true }
 opendal = { workspace = true }
 rust-embed = { workspace = true }
 
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["process"] }
+
 [dev-dependencies]
 tower = { workspace = true }
 serial_test = { workspace = true }

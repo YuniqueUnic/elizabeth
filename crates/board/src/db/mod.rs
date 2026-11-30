@@ -1,6 +1,6 @@
-use anyhow::Result;
+use anyhow::{Context, Result};
 use logrs::{error, info};
-use sqlx::{AnyPool, Executor, any::AnyPoolOptions};
+use sqlx::{AnyPool, ConnectOptions, Executor, any::AnyPoolOptions};
 use std::path::{Path, PathBuf};
 
 use crate::constants::database::{
@@ -124,30 +124,35 @@ fn migration_path(kind: DbKind) -> PathBuf {
 }
 
 pub async fn backup_sqlite_before_migrations(pool: &DbPool, url: &str) -> Result<Option<PathBuf>> {
-    if DbKind::detect(url) != DbKind::Sqlite || url.contains(":memory:") {
+    let Some(database_path) = sqlite_file_path(url)? else {
         return Ok(None);
-    }
+    };
 
     let user_table_count: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'",
     )
     .fetch_one(pool)
-    .await?;
+    .await
+    .with_context(|| {
+        format!(
+            "checking {} for a pre-migration backup",
+            database_path.display()
+        )
+    })?;
     if user_table_count == 0 {
         return Ok(None);
     }
 
-    let database_path = sqlite_path_from_url(url)?;
-    let parent = match database_path.parent() {
-        Some(p) if !p.as_os_str().is_empty() => p,
-        _ => Path::new("."),
-    };
+    let parent = database_path
+        .parent()
+        .context("SQLite database path has no parent")?;
     let file_name = database_path
         .file_name()
         .and_then(|name| name.to_str())
         .ok_or_else(|| anyhow::anyhow!("SQLite database URL has no file name"))?;
     let prefix = format!("{file_name}.bkp");
-    let mut backups = existing_backups(parent, &prefix)?;
+    let mut backups = existing_backups(parent, &prefix)
+        .with_context(|| format!("listing SQLite migration backups in {}", parent.display()))?;
     let mut next = backups.last().map_or(1, |(iteration, _)| iteration + 1);
     let mut backup_path = parent.join(format!("{prefix}{next}"));
     while backup_path.exists() {
@@ -160,7 +165,13 @@ pub async fn backup_sqlite_before_migrations(pool: &DbPool, url: &str) -> Result
     // the configured database URL and embedded quotes are escaped above.
     sqlx::query(sqlx::AssertSqlSafe(format!("VACUUM INTO '{escaped}'")))
         .execute(pool)
-        .await?;
+        .await
+        .with_context(|| {
+            format!(
+                "creating SQLite pre-migration backup at {}",
+                backup_path.display()
+            )
+        })?;
 
     backups.push((next, backup_path.clone()));
     backups.sort_by_key(|(iteration, _)| *iteration);
@@ -173,17 +184,27 @@ pub async fn backup_sqlite_before_migrations(pool: &DbPool, url: &str) -> Result
     Ok(Some(backup_path))
 }
 
-fn sqlite_path_from_url(url: &str) -> Result<PathBuf> {
-    let raw = url
-        .strip_prefix("sqlite://")
-        .ok_or_else(|| anyhow::anyhow!("Unsupported SQLite URL: {url}"))?
-        .split('?')
-        .next()
-        .unwrap_or_default();
-    if raw.is_empty() {
-        return Err(anyhow::anyhow!("SQLite URL has no database path"));
+pub(crate) fn sqlite_file_path(url: &str) -> Result<Option<PathBuf>> {
+    let Some(location) = url.strip_prefix("sqlite:") else {
+        return Ok(None);
+    };
+    let (location, query) = location.split_once('?').unwrap_or((location, ""));
+    let filename = location.strip_prefix("//").unwrap_or(location);
+    if matches!(filename, "" | ":memory:" | "file::memory:")
+        || url::form_urlencoded::parse(query.as_bytes())
+            .any(|(key, value)| key == "mode" && value == "memory")
+    {
+        return Ok(None);
     }
-    Ok(PathBuf::from(raw))
+    // The Any pool normalizes the URL before handing it to the SQLite driver.
+    let options = sqlx::sqlite::SqliteConnectOptions::from_url(&url::Url::parse(url)?)?;
+    let filename = options
+        .get_filename()
+        .to_str()
+        .context("invalid SQLite filename")?;
+    Ok(Some(
+        Path::new(".").join(filename.strip_prefix("file:").unwrap_or(filename)),
+    ))
 }
 
 fn existing_backups(directory: &Path, prefix: &str) -> Result<Vec<(u64, PathBuf)>> {

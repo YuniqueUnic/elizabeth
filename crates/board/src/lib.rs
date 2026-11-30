@@ -115,6 +115,12 @@ async fn start_server(cfg: &Config) -> anyhow::Result<()> {
 
     // 初始化数据库
     let db_url = cfg.app.database.url.clone();
+    let storage_root = if cfg.app.storage.root.trim().is_empty() {
+        PathBuf::from(DEFAULT_STORAGE_ROOT)
+    } else {
+        PathBuf::from(&cfg.app.storage.root)
+    };
+    init::check_writable_directories(&db_url, &storage_root)?;
     let sqlite_journal = parse_sqlite_journal_mode(cfg.app.database.journal_mode.as_str());
     let db_settings = DbPoolSettings::new(db_url.clone())
         .with_max_connections(cfg.app.database.max_connections)
@@ -142,11 +148,7 @@ async fn start_server(cfg: &Config) -> anyhow::Result<()> {
             journal_mode: cfg.app.database.journal_mode.clone(),
         },
         storage: StorageConfig {
-            root: if cfg.app.storage.root.trim().is_empty() {
-                PathBuf::from(DEFAULT_STORAGE_ROOT)
-            } else {
-                PathBuf::from(&cfg.app.storage.root)
-            },
+            root: storage_root,
             upload_reservation_ttl_seconds: if cfg.app.upload.reservation_ttl_seconds <= 0 {
                 DEFAULT_UPLOAD_RESERVATION_TTL_SECONDS
             } else {
