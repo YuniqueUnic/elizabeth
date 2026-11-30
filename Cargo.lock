@@ -910,7 +910,7 @@ dependencies = [
 
 [[package]]
 name = "elizabeth-board"
-version = "2.0.5"
+version = "2.0.6"
 dependencies = [
  "anyhow",
  "argon2",
@@ -957,7 +957,7 @@ dependencies = [
 
 [[package]]
 name = "elizabeth-board-protocol"
-version = "2.0.5"
+version = "2.0.6"
 dependencies = [
  "bitflags 2.13.2",
  "bon",
@@ -974,7 +974,7 @@ dependencies = [
 
 [[package]]
 name = "elizabeth-configrs"
-version = "2.0.5"
+version = "2.0.6"
 dependencies = [
  "bytesize",
  "config",
@@ -992,7 +992,7 @@ dependencies = [
 
 [[package]]
 name = "elizabeth-logrs"
-version = "2.0.5"
+version = "2.0.6"
 dependencies = [
  "log",
  "tracing",
