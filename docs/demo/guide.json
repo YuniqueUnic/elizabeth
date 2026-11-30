@@ -1,0 +1,92 @@
+[
+  {
+    "page": "index",
+    "image": "room-admin",
+    "en": {
+      "nav": "Overview",
+      "title": "Inside an Elizabeth room",
+      "description": "Follow a room from its first visit to sharing files with other people. This walkthrough uses screenshots of a real Elizabeth room.",
+      "caption": "The admin sees room controls on the left, messages in the middle, and the File Manager on the right.",
+      "alt": "Admin view of a room containing a conversation, two shared files, and a link."
+    },
+    "zh": {
+      "nav": "房间概览",
+      "title": "看看 Elizabeth 房间怎么用",
+      "description": "跟着真实房间的截图，从第一次进入房间，到分享文件、邀请成员和设置权限。",
+      "caption": "管理员可以在左侧管理房间，在中间查看消息，在右侧管理文件。",
+      "alt": "管理员打开房间，界面同时显示对话、两个文件和一个链接。"
+    }
+  },
+  {
+    "page": "create",
+    "image": "home",
+    "en": {
+      "nav": "Create a room",
+      "title": "Create a room",
+      "description": "On the home screen, choose Create Room and give the room a name. The first person to create it receives the admin identity code. Keep that code for your next visit.",
+      "caption": "Choose Join Room when someone has already shared a room name with you.",
+      "alt": "Elizabeth home screen offering Create Room and Join Room."
+    },
+    "zh": {
+      "nav": "创建房间",
+      "title": "创建房间",
+      "description": "在首页选择创建房间，填入房间名。创建者会获得管理员身份码，请保存好，方便下次以管理员身份进入。",
+      "caption": "已经知道房间名时，可以从首页选择加入房间。",
+      "alt": "Elizabeth 首页提供创建房间和加入房间两个选项。"
+    }
+  },
+  {
+    "page": "share",
+    "image": "room-editor",
+    "en": {
+      "nav": "Share a file",
+      "title": "Share a file",
+      "description": "As an editor, drag a file into the File Manager or use its upload area to choose one. You can discuss the file in the same room.",
+      "caption": "The sample room contains meeting notes, a link, and a poster draft alongside the conversation.",
+      "alt": "Editor view with a message composer and a file drop area below the shared files."
+    },
+    "zh": {
+      "nav": "分享文件",
+      "title": "分享文件",
+      "description": "以编辑者身份进入房间，把文件拖到右侧的文件管理区，也可以点击上传区域选择文件。上传后就能在同一个房间里讨论。",
+      "caption": "示例房间里有会议记录、链接和海报草稿，旁边就是对话区。",
+      "alt": "编辑者视图中，消息输入框旁边是文件列表和拖放上传区。"
+    }
+  },
+  {
+    "page": "invite",
+    "image": "walkthrough-identity-codes",
+    "en": {
+      "nav": "Invite a member",
+      "title": "Invite a member",
+      "description": "Share the room link. As an admin, open Members & permissions, choose Editor, and create an identity code. Send the code privately. The recipient selects Use an identity code in the room to redeem it.",
+      "caption": "The Identity codes tab lets an admin create a code and replace or disable an existing one.",
+      "alt": "Identity codes tab with Editor selected, a validity period, and actions for managing existing codes."
+    },
+    "zh": {
+      "nav": "邀请成员",
+      "title": "邀请成员",
+      "description": "把房间链接发给对方。以管理员身份打开成员与权限面板，选择 Editor（编辑者），创建身份码，再单独发给对方。对方进入房间后，点击使用身份码即可兑换。",
+      "caption": "管理员可以在成员身份码页创建新码，也可以替换或禁用已有的身份码。",
+      "alt": "身份码页已选中编辑者角色，下面可以设置有效期，也能管理已有身份码。"
+    }
+  },
+  {
+    "page": "permissions",
+    "image": "permissions-roles",
+    "en": {
+      "nav": "Set permissions",
+      "title": "Choose what members can do",
+      "description": "Open Role permissions and select a role. Give readers access to shared material and editors the actions they need. Where a permission supports it, choose whether it applies to a member's own content or everyone's.",
+      "caption": "Room, message, and file permissions can be adjusted for the selected role.",
+      "alt": "Role permissions tab with Admin, Editor, and Reader roles and controls for individual capabilities."
+    },
+    "zh": {
+      "nav": "设置权限",
+      "title": "设置成员权限",
+      "description": "在角色权限页选择一个角色，让读者可以查看分享的内容，让编辑者可以进行需要的操作。部分权限还可以限定为仅操作自己的内容，或允许操作所有人的内容。",
+      "caption": "选中角色后，可以分别调整它对房间、消息和文件的权限。",
+      "alt": "角色权限页显示管理员、编辑者和读者，以及每项操作对应的权限选项。"
+    }
+  }
+]

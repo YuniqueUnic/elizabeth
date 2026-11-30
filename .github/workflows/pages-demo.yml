@@ -1,0 +1,55 @@
+name: Room walkthrough
+
+on:
+  pull_request:
+    paths:
+      - "docs/demo/**"
+      - "docs/images/**"
+      - "web/public/elizabeth-logo.png"
+      - "web/public/favicon.ico"
+      - ".github/workflows/pages-demo.yml"
+  push:
+    branches: [main]
+    paths:
+      - "docs/demo/**"
+      - "docs/images/**"
+      - "web/public/elizabeth-logo.png"
+      - "web/public/favicon.ico"
+      - ".github/workflows/pages-demo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check walkthrough navigation and rebuilds
+        run: python3 -B -m unittest discover -s docs/demo
+      - name: Build the static walkthrough
+        env:
+          ELIZABETH_DEMO_URL: ${{ vars.ELIZABETH_DEMO_URL }}
+        run: python3 docs/demo/build.py "$RUNNER_TEMP/room-walkthrough"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/room-walkthrough
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy the walkthrough
+        id: deployment
+        uses: actions/deploy-pages@v5
