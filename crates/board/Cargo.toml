@@ -18,11 +18,11 @@ default = ["logging"]
 full = ["completions", "logging"]
 dynamic = []
 # Optional features
-completions = ["dep:clap_complete"]
+completions = ["dep:clap", "dep:clap_complete"]
 logging = ["logrs/logging", "dep:log"]
 disable-log = ["logrs/disable-log"]
 structured-log = ["logrs/structured-log"]
-typescript-export = ["board_protocol/typescript-export"]
+typescript-export = ["board_protocol/typescript-export", "dep:board_protocol"]
 
 [dependencies]
 # Workspace dependencies
@@ -34,7 +34,6 @@ board_protocol = { workspace = true }
 shadow-rs = { workspace = true }
 
 clap = { workspace = true }
-clap_complete = { workspace = true, optional = true }
 
 tokio = { workspace = true }
 axum = { workspace = true }
@@ -85,7 +84,8 @@ serde_yaml = { workspace = true }
 
 [build-dependencies]
 anyhow = { workspace = true }
-clap = { workspace = true }
-clap_complete = { workspace = true }
+# build.rs uses these only behind the matching feature.
+clap = { workspace = true, optional = true }
+clap_complete = { workspace = true, optional = true }
 shadow-rs = { workspace = true }
-board_protocol = { workspace = true, features = ["typescript-export"] }
+board_protocol = { workspace = true, features = ["typescript-export"], optional = true }
