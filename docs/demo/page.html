@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="$lang">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>$title · Elizabeth</title>
+    <meta name="description" content="$description" />
+    <link rel="icon" href="${root}assets/favicon.ico" />
+    <link rel="stylesheet" href="${root}assets/style.css" />
+    <link rel="alternate" hreflang="en" href="$en_page" />
+    <link rel="alternate" hreflang="zh" href="$zh_page" />
+  </head>
+  <body>
+    <a class="skip" href="#guide">$skip</a>
+    <header>
+      <div class="frame masthead">
+        <a class="brand" href="index.html">
+          <img src="${root}assets/elizabeth-logo.png" alt="" width="36" height="36" />
+          Elizabeth
+        </a>
+        <nav class="languages" aria-label="$language_label">
+          $language_links
+        </nav>
+      </div>
+    </header>
+    <main class="frame" id="guide">
+      <nav class="chapters" aria-label="$chapters_label">
+        <ol>$chapter_links</ol>
+      </nav>
+      <div class="spread">
+        <section class="copy" aria-labelledby="heading">
+          <h1 id="heading">$title</h1>
+          <p>$description</p>
+          <a class="next" href="$next_page">$next_label <span aria-hidden="true">→</span></a>
+          $live_link
+        </section>
+        <figure>
+          <a class="screen" href="$image" aria-label="$open_full">
+            <img src="$image" alt="$alt" width="3200" height="2000" />
+          </a>
+          <figcaption>
+            <span>$caption</span>
+            <a href="$image">$full_size <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+      </div>
+    </main>
+    <footer class="frame">
+      <a href="$manual">$install</a>
+      <a href="https://github.com/YuniqueUnic/elizabeth">GitHub</a>
+    </footer>
+  </body>
+</html>
