@@ -209,8 +209,9 @@ docker run -d \
 > 运行镜像基于 distroless，**不含 shell 与 `curl`**，因此健康检查由镜像内置的
 > `HEALTHCHECK` 完成（exec 形式调用 `/app/board health`）。不要改用
 > `--health-cmd`：Docker CLI 总会把它的参数包进 `/bin/sh -c`，而该镜像没有
-> `/bin/sh`。新建的命名卷会继承镜像内 `/app/data`、`/app/storage` 的内容与属主（uid/gid 65532）。
-> 沿用 1.x 的卷时，请按[从 1.x 升级](#从-1x-升级)一节修改属主。
+> `/bin/sh`。新建的命名卷会继承镜像内 `/app/data`、`/app/storage`
+> 的内容与属主（uid/gid 65532）。沿用 1.x
+> 的卷时，请按[从 1.x 升级](#从-1x-升级)一节修改属主。
 
 该命令默认只监听本机 `127.0.0.1:4092`，适合在前面配置 HTTPS
 反向代理。需要直接提供给局域网访问时，可改为 `-p 4092:4092`；不建议将未启用 TLS
@@ -380,11 +381,15 @@ docker compose down --remove-orphans
 
 ### 从 1.x 升级
 
-从 2.0.0 起，Docker 镜像以 uid/gid `65532:65532` 运行。1.x 容器以 root 运行，原有 SQLite 目录和上传文件可能仍归 root 所有。首次启动 2.x 前，先停止旧容器，备份两个挂载目录，再按各目录实际使用的挂载方式修改属主。
+从 2.0.0 起，Docker 镜像以 uid/gid `65532:65532` 运行。1.x 容器以 root
+运行，原有 SQLite 目录和上传文件可能仍归 root 所有。首次启动 2.x
+前，先停止旧容器，备份两个挂载目录，再按各目录实际使用的挂载方式修改属主。
 
-使用 S3 时也要保证配置中的本地存储目录可写。Elizabeth 会在该目录暂存经服务端转发的上传和分片文件。
+使用 S3 时也要保证配置中的本地存储目录可写。Elizabeth
+会在该目录暂存经服务端转发的上传和分片文件。
 
-Linux bind mount 使用 `/app/data` 和 `/app/storage` 对应的宿主机路径。仓库中的 Compose 配置默认使用下面两个目录。
+Linux bind mount 使用 `/app/data` 和 `/app/storage` 对应的宿主机路径。仓库中的
+Compose 配置默认使用下面两个目录。
 
 ```bash
 sudo chown -R 65532:65532 ./docker/backend/data ./docker/backend/storage
@@ -397,9 +402,11 @@ docker run --rm --user 0 -v elizabeth-data:/data busybox chown -R 65532:65532 /d
 docker run --rm --user 0 -v elizabeth-storage:/storage busybox chown -R 65532:65532 /storage
 ```
 
-移除 1.x 启动命令中的 `--health-cmd='curl …'` 或 Compose 中对应的健康检查。2.x 镜像自带 `/app/board health` 健康检查，不包含 shell 或 `curl`。
+移除 1.x 启动命令中的 `--health-cmd='curl …'` 或 Compose 中对应的健康检查。2.x
+镜像自带 `/app/board health` 健康检查，不包含 shell 或 `curl`。
 
-使用预构建镜像的 Compose 部署，切换到目标 release 后执行以下命令，拉取镜像并重建容器。
+使用预构建镜像的 Compose 部署，切换到目标 release
+后执行以下命令，拉取镜像并重建容器。
 
 ```bash
 docker compose pull backend

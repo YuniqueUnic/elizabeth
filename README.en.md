@@ -228,9 +228,9 @@ docker run -d \
 > health check is the image's own `HEALTHCHECK` (exec form calling
 > `/app/board health`). Do not replace it with `--health-cmd`: the Docker CLI
 > always wraps that argument in `/bin/sh -c`, and this image has no `/bin/sh`.
-> Newly created named volumes inherit the contents and owner (uid/gid 65532)
-> of the image's `/app/data` and `/app/storage`. Existing volumes from 1.x
-> need the ownership change described under [Upgrading from 1.x](#upgrading-from-1x).
+> Newly created named volumes inherit the contents and owner (uid/gid 65532) of
+> the image's `/app/data` and `/app/storage`. Existing volumes from 1.x need the
+> ownership change described under [Upgrading from 1.x](#upgrading-from-1x).
 
 The command above only listens on `127.0.0.1:4092`, which suits an HTTPS reverse
 proxy in front. To serve a LAN directly, use `-p 4092:4092`; avoid exposing
@@ -398,26 +398,35 @@ docker compose down --remove-orphans
 
 ### Upgrading from 1.x
 
-Starting in 2.0.0, the Docker image runs as uid/gid `65532:65532`. A 1.x container ran as root, so its SQLite directory and uploaded files may still belong to root. Stop the old container and back up both mounts before the first 2.x start. Apply the command for each mount type you use.
+Starting in 2.0.0, the Docker image runs as uid/gid `65532:65532`. A 1.x
+container ran as root, so its SQLite directory and uploaded files may still
+belong to root. Stop the old container and back up both mounts before the first
+2.x start. Apply the command for each mount type you use.
 
-With S3 storage, keep the configured local storage directory writable too. Elizabeth stages proxied and chunked uploads there.
+With S3 storage, keep the configured local storage directory writable too.
+Elizabeth stages proxied and chunked uploads there.
 
-For Linux bind mounts, use the actual host paths for `/app/data` and `/app/storage`. The Compose checkout uses these paths by default.
+For Linux bind mounts, use the actual host paths for `/app/data` and
+`/app/storage`. The Compose checkout uses these paths by default.
 
 ```bash
 sudo chown -R 65532:65532 ./docker/backend/data ./docker/backend/storage
 ```
 
-For existing named volumes, substitute their actual names. Run both commands below if both mounts are named volumes.
+For existing named volumes, substitute their actual names. Run both commands
+below if both mounts are named volumes.
 
 ```bash
 docker run --rm --user 0 -v elizabeth-data:/data busybox chown -R 65532:65532 /data
 docker run --rm --user 0 -v elizabeth-storage:/storage busybox chown -R 65532:65532 /storage
 ```
 
-Remove any 1.x `--health-cmd='curl …'` override from the start command or its equivalent in Compose. The 2.x image uses its built-in `/app/board health` check and ships without a shell or `curl`.
+Remove any 1.x `--health-cmd='curl …'` override from the start command or its
+equivalent in Compose. The 2.x image uses its built-in `/app/board health` check
+and ships without a shell or `curl`.
 
-To upgrade a prebuilt Compose deployment, switch to the target release and run the following commands.
+To upgrade a prebuilt Compose deployment, switch to the target release and run
+the following commands.
 
 ```bash
 docker compose pull backend

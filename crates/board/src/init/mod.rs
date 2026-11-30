@@ -11,40 +11,39 @@ pub(crate) fn check_writable_directories(db_url: &str, storage_root: &Path) -> a
         .duration_since(SystemTime::UNIX_EPOCH)?
         .as_nanos();
     let probe_name = format!(".elizabeth-write-{}-{timestamp}", std::process::id());
-
-    for (kind, dir) in data_dir
-        .into_iter()
-        .map(|dir| ("data", dir))
-        .chain([("storage", storage_root)])
-    {
+    let probe = |dir: &Path| {
         let probe = dir.join(&probe_name);
-        let check = || {
-            if kind == "storage" {
-                // Uploads normally create their storage directory on first use.
-                fs::create_dir_all(dir)?;
-            }
-            drop(fs::File::create_new(&probe)?);
-            fs::remove_file(&probe)
-        };
-        check().map_err(|error| {
-                #[cfg(unix)]
-                let identity = format!("uid {}", rustix::process::geteuid().as_raw());
-                #[cfg(not(unix))]
-                let identity = "the current user";
-                let detail = match error.kind() {
-                    #[cfg(unix)]
-                    io::ErrorKind::PermissionDenied => format!(
-                        ". For a 1.x Docker mount, run chown -R {}:{} on the mounted directory (see the README upgrade notes)",
-                        rustix::process::geteuid().as_raw(),
-                        rustix::process::getegid().as_raw()
-                    ),
-                    io::ErrorKind::ReadOnlyFilesystem => ". Mount the directory read-write".into(),
-                    _ => String::new(),
-                };
-                anyhow::Error::new(error).context(format!(
-                    "{kind} directory {} is not writable by {identity}{detail}", dir.display()
-                ))
-            })?;
+        drop(fs::File::create_new(&probe)?);
+        fs::remove_file(probe)
+    };
+    if let Some(dir) = data_dir {
+        probe(dir).map_err(|e| directory_error("data", dir, e))?;
     }
-    Ok(())
+    fs::create_dir_all(storage_root)
+        .and_then(|()| probe(storage_root))
+        .map_err(|e| directory_error("storage", storage_root, e))
+}
+
+fn directory_error(kind: &str, dir: &Path, error: io::Error) -> anyhow::Error {
+    #[cfg(unix)]
+    let (uid, gid) = (
+        rustix::process::geteuid().as_raw(),
+        rustix::process::getegid().as_raw(),
+    );
+    #[cfg(unix)]
+    let identity = format!("uid {uid}");
+    #[cfg(not(unix))]
+    let identity = "the current user";
+    let detail = match error.kind() {
+        #[cfg(unix)]
+        io::ErrorKind::PermissionDenied => format!(
+            ". For a 1.x Docker mount, run chown -R {uid}:{gid} on the mounted directory (see the README upgrade notes)"
+        ),
+        io::ErrorKind::ReadOnlyFilesystem => ". Mount the directory read-write".into(),
+        _ => String::new(),
+    };
+    anyhow::Error::new(error).context(format!(
+        "{kind} directory {} is not writable by {identity}{detail}",
+        dir.display()
+    ))
 }
