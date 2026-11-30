@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v1.1.0.html).
 
+## [2.0.3](https://github.com/YuniqueUnic/elizabeth/compare/v2.0.2...v2.0.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* **docker:** report unwritable upgrade mounts before migrations ([#269](https://github.com/YuniqueUnic/elizabeth/issues/269)) ([f958755](https://github.com/YuniqueUnic/elizabeth/commit/f9587552d52ab47bf44710c699ff2aa5f6f7a0f3))
+
 ## [2.0.2](https://github.com/YuniqueUnic/elizabeth/compare/v2.0.1...v2.0.2) (2026-09-19)
 
 
