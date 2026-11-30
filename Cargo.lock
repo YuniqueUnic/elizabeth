@@ -932,6 +932,7 @@ dependencies = [
  "opendal",
  "regex",
  "rust-embed",
+ "rustix",
  "sanitize-filename",
  "serde",
  "serde_json",

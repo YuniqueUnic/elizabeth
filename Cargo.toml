@@ -81,6 +81,7 @@ sanitize-filename = "0.6"
 url = "2"
 opendal = { version = "0.59.1", features = ["services-fs", "services-s3"] }
 rust-embed = { version = "8", features = ["mime-guess", "include-exclude"] }
+rustix = "1"
 
 # === Build Tools ===
 shadow-rs = { version = "2", features = ["no_std"] }
