@@ -1,0 +1,244 @@
+:root {
+  color-scheme: light;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #291f40;
+  background: #fbfaff;
+  --accent: #5940a4;
+  --muted: #60596d;
+  --rule: #dcd7e6;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+a:focus-visible {
+  outline: 3px solid #7656c8;
+  outline-offset: 4px;
+}
+.frame {
+  width: min(100% - clamp(2rem, 8vw, 8rem), 88rem);
+  margin-inline: auto;
+}
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 1;
+  padding: 0.65rem;
+  background: white;
+}
+.skip:focus {
+  top: 0.5rem;
+}
+header {
+  border-bottom: 1px solid var(--rule);
+}
+.masthead {
+  min-height: 5.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: inherit;
+  font-size: 1.25rem;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+}
+.brand img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+.languages {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.languages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0.5rem;
+  font-size: 0.88rem;
+}
+.languages [aria-current] {
+  color: var(--muted);
+  text-decoration: none;
+}
+.chapters {
+  border-bottom: 1px solid var(--rule);
+}
+.chapters ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 0 clamp(0.9rem, 3vw, 3rem);
+  margin: 0;
+  padding: 0;
+}
+.chapters a {
+  display: block;
+  padding-block: 1.1rem 1rem;
+  color: var(--muted);
+  font-size: 0.94rem;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.chapters [aria-current] {
+  color: var(--accent);
+  border-bottom-color: currentColor;
+  font-weight: 650;
+}
+.chapters a:hover,
+footer a:hover,
+.languages a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.spread {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.72fr) minmax(0, 1.9fr);
+  align-items: start;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+.copy {
+  padding-top: clamp(0rem, 1.8vw, 1.8rem);
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 4.65vw, 4.8rem);
+  line-height: 1.04;
+  font-weight: 680;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+:lang(zh) h1 {
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+}
+.copy p {
+  margin: 1.2rem 0 1.65rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.1vw, 1.15rem);
+  line-height: 1.65;
+  max-width: 41ch;
+}
+.next {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--accent);
+  color: white;
+  border-radius: 0.4rem;
+  padding: 0.78rem 1.05rem;
+  font-weight: 620;
+  text-decoration: none;
+}
+.next:hover {
+  background: #423078;
+}
+.live {
+  display: block;
+  width: fit-content;
+  margin-top: 1.15rem;
+  font-size: 0.95rem;
+}
+figure {
+  min-width: 0;
+  margin: 0;
+}
+.screen {
+  display: block;
+  padding: clamp(0.35rem, 0.85vw, 0.875rem);
+  border: 1px solid #d2cce1;
+  background: #e9e5f3;
+  border-radius: 0.65rem;
+}
+.screen:hover {
+  border-color: var(--accent);
+}
+.screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-top: 0.85rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+figcaption span {
+  max-width: 55ch;
+}
+figcaption a {
+  flex: none;
+}
+footer {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  padding-block: 1.45rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 52rem) {
+  .spread {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+  .copy {
+    padding-top: 0;
+  }
+  .copy p {
+    max-width: 58ch;
+    margin-block: 0.8rem 1.15rem;
+  }
+  h1 {
+    max-width: 22ch;
+  }
+}
+
+@media (max-width: 35rem) {
+  .masthead {
+    min-height: 4rem;
+  }
+  .chapters ol {
+    gap: 0 1.05rem;
+    padding-block: 0.3rem;
+  }
+  .chapters a {
+    min-height: 44px;
+    align-content: center;
+    padding-block: 0.62rem 0.45rem;
+    font-size: 0.85rem;
+  }
+  .spread {
+    padding-block: 1.75rem 2.2rem;
+  }
+  figcaption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+}

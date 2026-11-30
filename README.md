@@ -26,6 +26,8 @@
 
 # Elizabeth
 
+[图文导览：从创建房间到分享文件](https://yuniqueunic.github.io/elizabeth/zh/)
+
 房间驱动的实时文件共享与协作平台，聚合消息、上传、预览、权限与分享链接于同一工作流。
 
 <div align="center">
