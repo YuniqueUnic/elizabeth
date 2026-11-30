@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v1.1.0.html).
 
+## [2.0.4](https://github.com/YuniqueUnic/elizabeth/compare/v2.0.3...v2.0.4) (2026-11-30)
+
+
+### Bug Fixes
+
+* **release:** keep dependency future-incompat reports from failing binary builds ([#273](https://github.com/YuniqueUnic/elizabeth/issues/273)) ([d613fea](https://github.com/YuniqueUnic/elizabeth/commit/d613fea06ce06a72b64d3b60664d15640bd1d9a0))
+
 ## [2.0.3](https://github.com/YuniqueUnic/elizabeth/compare/v2.0.2...v2.0.3) (2026-11-30)
 
 
