@@ -16,6 +16,10 @@ env:
   # 该 lint 无法被 -D warnings 升级为错误，却会被发布 action 的 build.warnings=deny 判死；
   # 显式豁免这一条，其余真实警告仍然全部拒绝。
   RUSTFLAGS: -D warnings -A linker_messages
+  # merge_derive 0.2.0（configrs 的 Merge 派生）依赖 proc-macro-error2，新版 stable 会为它打印
+  # future-incompat 报告；发布 action 的 build.warnings=deny 把这条报告当成错误，导致全部目标失败。
+  # 它不是本仓库代码的警告，rustc 也尚未拒绝；在替换 merge 派生之前只关闭这份报告，真实警告仍然拒绝。
+  CARGO_FUTURE_INCOMPAT_REPORT_FREQUENCY: never
   RUSTUP_MAX_RETRIES: 10
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
