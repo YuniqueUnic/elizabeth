@@ -58,9 +58,9 @@ tower_governor = "0.8"
 sqlx = { version = "0.9", features = ["runtime-tokio", "tls-rustls-aws-lc-rs", "sqlite", "postgres", "any", "migrate", "chrono"] }
 
 # === API Documentation ===
-utoipa = { version = "5", features = ["chrono"] }
-utoipa-scalar = { version = "0.3", features = ["axum"] }
-utoipa-axum = "0.2"
+utoipa = { version = "6", features = ["chrono"] }
+utoipa-scalar = { version = "0.4", features = ["axum"] }
+utoipa-axum = "0.3"
 
 # === Security & Authentication ===
 argon2 = "0.6.0"
