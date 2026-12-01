@@ -16,7 +16,7 @@ services:
   # - /*              -> SPA HTML fallback (index.html / _.html)
   backend:
     # x-release-please-start-version
-    image: ${ELIZABETH_IMAGE:-yunique001/elizabeth:2.0.6}
+    image: ${ELIZABETH_IMAGE:-yunique001/elizabeth:2.0.7}
     # x-release-please-end
     build:
       context: .
