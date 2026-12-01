@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v1.1.0.html).
 
+## [2.0.7](https://github.com/YuniqueUnic/elizabeth/compare/v2.0.6...v2.0.7) (2026-12-01)
+
+
+### Bug Fixes
+
+* **config:** preserve merge semantics without the derive macro ([#280](https://github.com/YuniqueUnic/elizabeth/issues/280)) ([def87e4](https://github.com/YuniqueUnic/elizabeth/commit/def87e4d4b9763067a792b39b0042e6541d3c2af))
+
 ## [2.0.6](https://github.com/YuniqueUnic/elizabeth/compare/v2.0.5...v2.0.6) (2026-11-30)
 
 
