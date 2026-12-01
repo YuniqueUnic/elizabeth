@@ -8,7 +8,6 @@ pub use configs::{
     StorageBackendKind, StorageConfig, TracingConfig, TransferMode, UploadConfig,
 };
 pub use error::{ConfigError, Result};
-use merge::Merge;
 pub use redact::{REDACTED, database_url_for_debug, optional_secret_for_debug, secret_for_debug};
 
 mod configs;
@@ -23,7 +22,7 @@ mod redact;
 ///
 /// Note: We removed `#[serde(flatten)]` to ensure proper deserialization of environment variables.
 /// Environment variables should be prefixed with `ELIZABETH__APP__` (e.g., `ELIZABETH__APP__ADDR`, `ELIZABETH__APP__PORT`).
-#[derive(Merge, Debug, Clone, Default, serde::Deserialize, serde::Serialize)]
+#[derive(Debug, Clone, Default, serde::Deserialize, serde::Serialize)]
 #[serde(default)]
 pub struct Config {
     pub app: AppConfig,
@@ -248,7 +247,10 @@ impl Default for ConfigManager {
 
 #[cfg(test)]
 mod tests {
+    mod merge_yaml;
+
     use super::*;
+    use ::merge::Merge;
     use std::path::PathBuf;
     use std::sync::{Mutex, OnceLock};
 
