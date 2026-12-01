@@ -29,7 +29,7 @@ use uuid::Uuid;
     path = "/api/v1/rooms/{name}/identity-codes",
     params(("name" = String, Path, description = "房间名称")),
     request_body = CreateRoomIdentityCodeRequest,
-    responses((status = 200, body = CreateRoomIdentityCodeResponse)),
+    responses((status = 200, description = "Identity code created", body = CreateRoomIdentityCodeResponse)),
     tag = "rooms"
 )]
 pub async fn create_identity_code(
@@ -103,7 +103,7 @@ pub(crate) async fn mint_identity_code(
     get,
     path = "/api/v1/rooms/{name}/identity-codes",
     params(("name" = String, Path, description = "房间名称")),
-    responses((status = 200, body = [RoomIdentityCodeView])),
+    responses((status = 200, description = "Room identity codes", body = [RoomIdentityCodeView])),
     tag = "rooms"
 )]
 pub async fn list_identity_codes(
@@ -129,7 +129,7 @@ pub async fn list_identity_codes(
     path = "/api/v1/rooms/{name}/identity-codes/{id}",
     params(("name" = String, Path, description = "房间名称"), ("id" = i64, Path, description = "身份码 ID")),
     request_body = UpdateRoomIdentityCodeRequest,
-    responses((status = 200, body = UpdateRoomIdentityCodeResponse)),
+    responses((status = 200, description = "Identity code updated", body = UpdateRoomIdentityCodeResponse)),
     tag = "rooms"
 )]
 pub async fn update_identity_code(
@@ -212,7 +212,7 @@ pub async fn update_identity_code(
     path = "/api/v1/rooms/{name}/identity-codes/redeem",
     params(("name" = String, Path, description = "房间名称")),
     request_body = RedeemRoomIdentityCodeRequest,
-    responses((status = 200, body = IssueTokenResponse)),
+    responses((status = 200, description = "Room access token issued", body = IssueTokenResponse)),
     tag = "rooms"
 )]
 pub async fn redeem_identity_code(

@@ -288,6 +288,8 @@ fn build_api_router(
     api.merge(auth_api);
     api.merge(admin_api);
     api.merge(config_api);
+    // The document describes this server, irrespective of the router dependency's version.
+    api.info.version = env!("CARGO_PKG_VERSION").into();
 
     // Expose a machine-consumable OpenAPI document for client generation.
     // Keep it in parallel with the JSON Schema exported via build.rs.
