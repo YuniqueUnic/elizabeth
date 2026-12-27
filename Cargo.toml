@@ -64,7 +64,7 @@ utoipa-axum = "0.3"
 
 # === Security & Authentication ===
 argon2 = "0.6.0"
-jsonwebtoken = { version = "11", features = ["use_pem", "aws_lc_rs"] }
+jsonwebtoken = { version = "12", features = ["use_pem", "aws_lc_rs"] }
 uuid = { version = "1", features = ["v4", "serde"] }
 sha2 = "0.11"
 hex = "0.4"
